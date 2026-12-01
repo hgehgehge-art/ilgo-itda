@@ -5,6 +5,7 @@ import { directSeminars } from './direct-sheets.js';
 // 신청자 이름은 어디에도 표시하지 않는다.
 
 import { buildReviews } from './reviews.js';
+import { openCardNews } from './cardnews.js';
 import { mode, reserve, cancelReservation, seminarCounts, setMockSeminars, sheetRows, publishedDiscussions } from './reservations-api.js';
 
 const DATA_URL = 'data/seminars.json';
@@ -261,6 +262,12 @@ function buildCard(s) {
   if (state.key !== 'cancelled') top.append(el('span', { class: 'seminar-count' }, countText(s)));
   body.append(top);
   body.append(el('h3', { class: 'seminar-title' }, s.title));
+  // 작품이 『』로 적혀 있으면 AI 카드뉴스 버튼
+  if (state.key !== 'cancelled' && /『[^』]+』/.test(s.title)) {
+    const cn = el('button', { type: 'button', class: 'cn-open' }, '✨ AI 카드뉴스');
+    cn.addEventListener('click', () => openCardNews(s));
+    body.append(cn);
+  }
 
   const meta = el('p', { class: 'seminar-meta' });
   meta.append(

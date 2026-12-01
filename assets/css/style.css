@@ -1888,3 +1888,304 @@ button.cloud-word:hover {
     opacity: 1;
   }
 }
+
+/* ── 세미나 AI 카드뉴스 (assets/js/cardnews.js) ── */
+.cn-open {
+  margin-top: 10px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(59, 91, 219, 0.3);
+  transition: transform 0.15s ease;
+}
+.cn-open:hover {
+  transform: translateY(-2px);
+}
+.cn-dialog {
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 20px;
+  border: 0;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(20, 20, 60, 0.35);
+  overflow-y: auto;
+}
+.cn-dialog::backdrop {
+  background: rgba(12, 12, 40, 0.6);
+  backdrop-filter: blur(4px);
+}
+.cn-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cn-status {
+  margin: 0 40px 12px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.cn-viewport {
+  position: relative;
+}
+.cn-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 20px;
+}
+.cn-track::-webkit-scrollbar {
+  display: none;
+}
+.cn-card {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+  scroll-snap-align: start;
+  word-break: keep-all;
+}
+.cn-card::after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  right: -22%;
+  bottom: -26%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+.cn-card--loading {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  background: linear-gradient(120deg, #1f3c6e, #3b5bdb, #7b2cbf, #3b5bdb, #1f3c6e);
+  background-size: 300% 100%;
+  animation: cn-shimmer 2.4s linear infinite;
+}
+@keyframes cn-shimmer {
+  to { background-position: 300% 0; }
+}
+.cn-card--cover { background: linear-gradient(150deg, #14213d 0%, #2b2a6b 55%, #7b2cbf 100%); }
+.cn-card--author { background: linear-gradient(150deg, #7b2cbf 0%, #c2255c 100%); }
+.cn-card--story { background: linear-gradient(150deg, #0b7285 0%, #3b5bdb 100%); }
+.cn-card--keywords { background: linear-gradient(150deg, #f76707 0%, #d6336c 100%); }
+.cn-card--question { background: linear-gradient(150deg, #ffd43b 0%, #ff922b 100%); color: #2b2a6b; }
+.cn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.cn-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.cn-card--question .cn-tag {
+  background: rgba(43, 42, 107, 0.14);
+}
+.cn-page {
+  opacity: 0.8;
+}
+.cn-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.cn-foot {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.cn-kicker {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffd43b;
+}
+.cn-card--question .cn-kicker {
+  color: #7b2cbf;
+}
+.cn-title {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.cn-author {
+  margin: 8px 0 0;
+  font-size: 16px;
+  opacity: 0.85;
+}
+.cn-copy {
+  margin: 22px 0 0;
+  padding-left: 14px;
+  border-left: 4px solid #ffd43b;
+  font-size: clamp(17px, 4.4vw, 21px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.cn-h {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 6vw, 28px);
+  letter-spacing: -0.02em;
+}
+.cn-lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(15px, 3.8vw, 17px);
+  line-height: 1.45;
+}
+.cn-lines li {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.cn-story {
+  margin: 0;
+  font-size: clamp(15px, 3.9vw, 18px);
+  line-height: 1.6;
+}
+.cn-spoiler {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.cn-tags {
+  display: grid;
+  gap: 12px;
+}
+.cn-hash {
+  justify-self: start;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #d6336c;
+  font-size: clamp(22px, 6.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cn-hash:nth-child(2) { justify-self: center; color: #f76707; }
+.cn-hash:nth-child(3) { justify-self: end; color: #7b2cbf; }
+.cn-question {
+  margin: 0;
+  font-size: clamp(21px, 5.8vw, 27px);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.cn-when {
+  margin: 18px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cn-cta {
+  justify-self: start;
+  align-self: flex-start;
+  margin: 12px 0 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #2b2a6b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cn-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2b2a6b;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.cn-nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.cn-nav--prev { left: 8px; }
+.cn-nav--next { right: 8px; }
+.cn-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cn-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #d2d2d7;
+  cursor: pointer;
+  transition: width 0.2s ease;
+}
+.cn-dot[aria-current="true"] {
+  width: 26px;
+  background: var(--grad);
+}
+.cn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.cn-actions .btn--quiet {
+  margin-top: 0;
+}
+.cn-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-card--loading { animation: none; }
+}
