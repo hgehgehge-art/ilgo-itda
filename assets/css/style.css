@@ -2148,8 +2148,14 @@ button.cloud-word:hover {
   opacity: 0;
   pointer-events: none;
 }
-.cn-nav--prev { left: 8px; }
-.cn-nav--next { right: 8px; }
+.cn-nav {
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  font-size: 22px;
+}
+.cn-nav--prev { left: -14px; }
+.cn-nav--next { right: -14px; }
 .cn-dots {
   display: flex;
   justify-content: center;
