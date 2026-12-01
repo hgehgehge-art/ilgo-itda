@@ -118,13 +118,14 @@ function card(n, theme, label) {
 function render(book, cards, seminar) {
   const list = [];
 
-  const c1 = card(1, 'cover', '이번 주 세미나');
-  c1.body.append(el('p', 'cn-kicker', 'AI 카드뉴스'), el('h3', 'cn-title', `『${book.title}』`), el('p', 'cn-author', book.author));
+  const c1 = card(1, 'cover', seminar?.startsAt && new Date(seminar.startsAt) <= new Date() ? '세미나 작품' : '이번 주 세미나');
+  c1.body.append(el('p', 'cn-kicker', 'AI 카드뉴스'), el('h3', 'cn-title', `『${book.title}』`));
+  if (book.author) c1.body.append(el('p', 'cn-author', book.author));
   c1.body.append(el('p', 'cn-copy', `“${cards.copy}”`));
   list.push(c1.c);
 
   const c2 = card(2, 'author', '작가 소개');
-  c2.body.append(el('h3', 'cn-h', book.author));
+  c2.body.append(el('h3', 'cn-h', book.author || '작가'));
   const ul = el('ul', 'cn-lines');
   for (const a of cards.author) ul.append(el('li', null, a));
   c2.body.append(ul);
@@ -148,7 +149,8 @@ function render(book, cards, seminar) {
     const info = Number.isNaN(when.getTime()) ? '' : fmt.format(when);
     c5.body.append(el('p', 'cn-when', [info, seminar.place].filter(Boolean).join(' · ')));
   }
-  c5.body.append(el('p', 'cn-cta', '세미나 페이지에서 참석 신청하세요 →'));
+  const past = seminar?.startsAt && new Date(seminar.startsAt) <= new Date();
+  c5.body.append(el('p', 'cn-cta', past ? '지난 세미나 · 다음 세미나도 함께해요 →' : '세미나 페이지에서 참석 신청하세요 →'));
   list.push(c5.c);
 
   track.replaceChildren(...list);

@@ -86,17 +86,22 @@ test('작품을 모른다는 답 → 422 UNKNOWN', async () => {
   assert.equal(body.error, 'UNKNOWN');
 });
 
-test('소장 목록에 없는 작품 → 404, 오픈하사를 부르지 않음, 캐시 안 함', async () => {
+test('소장 목록에 없는 세미나 단편도 받는다(작가는 세미나 제목에서)', async () => {
   const f = fake(GOOD);
-  const [st, body, cache] = await res(get('해리 포터', ENV, f));
-  assert.equal(st, 404);
-  assert.equal(body.error, 'NOT_FOUND');
-  assert.equal(f.calls.length, 0);
-  assert.equal(cache, 'no-store');
+  const [st, body] = await res(get('제임스 조이스 『이블린』', ENV, f));
+  assert.equal(st, 200);
+  assert.deepEqual(body.book, { title: '이블린', author: '제임스 조이스', inCollection: false });
+  assert.match(f.calls[0].body.messages[1].content, /『이블린』 \(제임스 조이스\)/);
+});
+
+test('소장 도서는 inCollection true', async () => {
+  const [, body] = await res(get('가즈오 이시구로 『남아 있는 나날』'));
+  assert.equal(body.book.inCollection, true);
 });
 
 test('빈 제목 → 400, 키 없음 → 500', async () => {
   assert.equal((await res(get('')))[0], 400);
+  assert.equal((await res(get('가'.repeat(101))))[0], 400);
   const f = fake(GOOD);
   const [st, body] = await res(get('데미안', {}, f));
   assert.equal(st, 500);

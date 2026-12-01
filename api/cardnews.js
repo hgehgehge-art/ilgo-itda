@@ -1,8 +1,8 @@
 // 세미나 작품 AI 카드뉴스 서버 함수 (Vercel). 오픈하사(Open HASA, OpenAI 호환)를 부른다.
-//   GET /api/cardnews?title=데미안  → 200 { book: { title, author }, cards: { copy, author, story, keywords, question } }
+//   GET /api/cardnews?title=헤르만 헤세 『데미안』  → 200 { book: { title, author, inCollection }, cards: { copy, author, story, keywords, question } }
 //
-// 책은 동아리 소장 목록(data/books.json)에 있는 것만 받는다(api/topics.js의 findBook을 같이 쓴다).
-// 목록에 없으면 오픈하사를 부르지 않고 404 NOT_FOUND.
+// 세미나 제목('작가 『작품』')을 받는다. 소장 도서면 목록의 제목·작가를 쓰고(api/topics.js의 findBook),
+// 단편처럼 목록에 없는 작품도 받는다. 모델이 모르는 작품이면 지어내지 않고 422 UNKNOWN.
 // 모델에게 정해진 JSON 꼴로만 답하게 하고, 꼴이 틀리거나 글자 수가 넘치면 한 번 더 받는다.
 // 두 번째도 넘치면 서버에서 잘라서 돌려준다.
 // 성공한 응답은 Vercel CDN에 하루 동안 저장한다(같은 작품은 AI를 다시 부르지 않음).
@@ -110,7 +110,7 @@ async function ask(book, key, fetchImpl, signal) {
         temperature: 0.6,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: `작품: 『${book.title}』 (${book.author})` },
+          { role: 'user', content: `작품: 『${book.title}』${book.author ? ` (${book.author})` : ''}` },
         ],
       }),
       signal,
@@ -140,16 +140,20 @@ async function ask(book, key, fetchImpl, signal) {
 
 export async function handle(request, env = process.env, fetchImpl = fetch, { timeoutMs = TIMEOUT_MS } = {}) {
   if (request.method !== 'GET') return fail(405, 'METHOD');
-  const raw = new URL(request.url).searchParams.get('title') ?? '';
-  // 세미나 제목 '헤르만 헤세 『데미안』'처럼 와도 『』 안만 쓴다
-  const title = (raw.match(/『([^』]+)』/)?.[1] ?? raw).trim();
-  if (title.length < 1 || title.length > MAX_INPUT) return fail(400, 'BAD_TITLE');
+  const raw = (new URL(request.url).searchParams.get('title') ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+  if (raw.length < 1 || raw.length > MAX_INPUT) return fail(400, 'BAD_TITLE');
+  // 세미나 제목 '헤르만 헤세 『데미안』'에서 작품명(『』 안)과 작가(앞부분)를 나눈다
+  const m = raw.match(/^(.*?)『([^』]+)』/);
+  const title = (m?.[2] ?? raw).trim();
+  const writer = (m?.[1] ?? '').trim();
+  if (title.length < 1) return fail(400, 'BAD_TITLE');
 
+  // 소장 도서면 목록의 제목·작가를 쓴다. 세미나는 단편도 많이 읽어서 소장 목록에 없어도 받는다
+  // (세미나 제목은 운영진이 시트에 적은 것이고, 모델이 모르는 작품이면 UNKNOWN으로 거절한다)
   const found = findBook(title);
-  if (found.error === 'AMBIGUOUS') return fail(400, 'AMBIGUOUS');
-  if (found.error === 'BAD_TITLE') return fail(400, 'BAD_TITLE');
-  if (found.error) return fail(404, 'NOT_FOUND');
-  const book = found.book;
+  const book = found.book && (!writer || found.book.author.replace(/\s/g, '').includes(writer.replace(/\s/g, '').slice(-2)))
+    ? { ...found.book, inCollection: true }
+    : { title, author: writer, inCollection: false };
 
   const key = env.HASA_API_KEY;
   if (!key) return fail(500, 'NO_KEY');
