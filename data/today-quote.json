@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-05",
-  "message": "작은 일이 완벽함을 만든다. 그러나 완벽함은 결코 작은 일이 아니다.",
-  "author": "마이클 앤젤로",
-  "authorProfile": "이탈리아 르네상스 시대 화가, 조각가",
+  "date": "2026-12-06",
+  "message": "돕는다는 것은 우산을 들어주는 것이 아니라 함께 비를 맞는 것이다.",
+  "author": "신영복",
+  "authorProfile": "한국 작가, 교육자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-11-04T21:04:23.822Z"
+  "fetchedAt": "2026-12-05T22:10:34.527Z"
 }
