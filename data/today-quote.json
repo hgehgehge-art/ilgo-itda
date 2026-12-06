@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-06",
-  "message": "돕는다는 것은 우산을 들어주는 것이 아니라 함께 비를 맞는 것이다.",
-  "author": "신영복",
-  "authorProfile": "한국 작가, 교육자",
+  "date": "2026-12-07",
+  "message": "세상을 더 좋게 만들기 위해 단 한 순간도 기다릴 필요가 없다는 것은 얼마나 멋진 일인가.",
+  "author": "안네 프랑크",
+  "authorProfile": "독일 출신 유대인 소녀, <안네의 일기>의 저자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-05T22:10:34.527Z"
+  "fetchedAt": "2026-12-06T22:15:29.427Z"
 }
