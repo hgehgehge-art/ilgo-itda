@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-07",
-  "message": "세상을 더 좋게 만들기 위해 단 한 순간도 기다릴 필요가 없다는 것은 얼마나 멋진 일인가.",
-  "author": "안네 프랑크",
-  "authorProfile": "독일 출신 유대인 소녀, <안네의 일기>의 저자",
+  "date": "2026-12-08",
+  "message": "나를 죽이지 못하는 고통은 나를 더 강하게 만든다.",
+  "author": "프리드리히 니체",
+  "authorProfile": "독일 철학자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-06T22:15:29.427Z"
+  "fetchedAt": "2026-12-08T04:00:06.028Z"
 }
