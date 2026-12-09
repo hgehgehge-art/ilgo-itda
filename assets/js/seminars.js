@@ -1,4 +1,3 @@
-import { directSeminars } from './direct-sheets.js';
 // 세미나: 일정·인원은 구글 시트 백엔드(Apps Script)에서, 서버가 없으면 공개 시트를 직접 읽어 일정만 보여 준다.
 // 신청·취소는 reservations-api.js로 처리한다.
 // 정원(capacity)에는 발제자 1명이 포함된다. 화면 인원 = 서버 신청 수 + 1.
@@ -344,23 +343,13 @@ async function refreshCounts(fresh = false) {
   }
 }
 
-// 일정 읽는 순서: ① 서버(Apps Script: 일정+신청 인원, 발제자 이름은 가려서 옴)
-// ② 공개 시트 직접 읽기(일정만, 신청은 막음) ③ 예시 파일(내 컴퓨터 화면 확인용)
+// 일정은 서버(Apps Script)에서만 읽는다. 서버가 발제자 이름을 가려서 보내 준다.
+// 공개 코드에 원본 세미나 시트 주소를 두지 않는다(원본에는 발제자 실명이 있다).
+// 서버가 없는 내 컴퓨터에서만 예시 파일을 쓴다.
 async function loadSeminars() {
   if (mode === 'live') {
-    try {
-      const sheet = await sheetRows('seminars');
-      return { syncedAt: sheet.fetchedAt, seminars: sheet.rows, fromServer: true };
-    } catch {
-      // 서버가 응답하지 않으면 일정만이라도 보여 준다
-    }
-  }
-  if (mode !== 'mock') {
-    try {
-      return await directSeminars();
-    } catch {
-      if (mode === 'live') throw new Error('일정을 읽지 못함');
-    }
+    const sheet = await sheetRows('seminars');
+    return { syncedAt: sheet.fetchedAt, seminars: sheet.rows, fromServer: true };
   }
   const res = await fetch(DATA_URL, { cache: 'no-cache' });
   if (!res.ok) throw new Error(String(res.status));
@@ -389,7 +378,8 @@ async function init() {
   try {
     data = await loadSeminars();
   } catch {
-    statusLine.textContent = '정보를 불러오지 못했습니다. 잠시 뒤 다시 불러와 주세요.';
+    statusLine.textContent =
+      '신청 서버가 응답하지 않아 일정과 신청을 잠시 볼 수 없습니다. 아래 "다시 불러오기"를 누르거나, 급하면 운영진에게 문의해 주세요.';
     statusLine.classList.add('is-error');
     const retry = el('button', { type: 'button', class: 'btn btn--quiet' }, '다시 불러오기');
     retry.addEventListener('click', () => {
@@ -419,9 +409,7 @@ async function init() {
     ? ''
     : mode === 'live'
       ? '일정은 확인할 수 있습니다. 신청 서버가 응답하지 않아 온라인 신청·취소를 잠시 멈췄습니다. 잠시 뒤 새로고침하거나 운영진에게 문의해 주세요.'
-      : data.direct
-        ? '구글 시트의 일정을 보여 줍니다. 온라인 신청은 준비 중입니다.'
-        : MESSAGES.off;
+      : MESSAGES.off;
   render();
   // 지난 세미나의 '그날의 토론 보기' 링크는 화면을 먼저 그린 뒤 붙인다
   if (signupOpen) {

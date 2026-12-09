@@ -17,7 +17,20 @@ const count = $('book-count');
 const more = $('book-more');
 const synced = $('book-synced');
 const notice = $('book-example');
-let listOnly = false; // 대출 기록 없이 책 목록만 있을 때
+let listOnly = false;
+// 빈 결과일 때 나타나는 '검색어 지우기' 버튼
+const clearBtn = document.createElement('button');
+clearBtn.type = 'button';
+clearBtn.className = 'btn btn--quiet';
+clearBtn.textContent = '검색어 지우고 전체 보기';
+clearBtn.hidden = true;
+clearBtn.addEventListener('click', () => {
+  input.value = '';
+  onlyAvailable.checked = false;
+  apply();
+  input.focus();
+});
+count.after(clearBtn); // 대출 기록 없이 책 목록만 있을 때
 
 let books = [];
 let filtered = [];
@@ -95,10 +108,15 @@ function apply() {
   list.replaceChildren();
   shown = 0;
   if (filtered.length === 0) {
-    count.textContent = '찾는 책이 없습니다.';
+    // 빈 결과: 왜 없는지와 다음에 할 일을 함께 알려 준다
+    count.textContent = onlyAvailable.checked
+      ? `'${input.value.trim() || '전체'}'에 맞는 대출 가능한 책이 없습니다. '대출 가능한 책만'을 끄면 대출 중인 책도 보여요.`
+      : `'${input.value.trim()}'에 맞는 책이 없습니다. 제목 일부(예: 데미안), 작가 이름(예: 헤세), 권번호(예: 44)로 다시 찾아보세요. 띄어쓰기는 상관없어요.`;
+    clearBtn.hidden = false;
     more.hidden = true;
     return;
   }
+  clearBtn.hidden = true;
   const free = filtered.filter((b) => b.status === 'available').length;
   count.textContent = listOnly ? `${filtered.length}권` : `${filtered.length}권 · 대출 가능 ${free}권`;
   renderMore();
