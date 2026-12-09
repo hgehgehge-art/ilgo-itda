@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-08",
-  "message": "나를 죽이지 못하는 고통은 나를 더 강하게 만든다.",
-  "author": "프리드리히 니체",
-  "authorProfile": "독일 철학자",
+  "date": "2026-12-09",
+  "message": "천 리 길도 한 걸음부터 시작된다.",
+  "author": "노자",
+  "authorProfile": "중국 춘추시대 사상가, 도가의 시조",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-08T04:00:06.028Z"
+  "fetchedAt": "2026-12-09T01:11:16.920Z"
 }
