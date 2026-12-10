@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-09",
-  "message": "천 리 길도 한 걸음부터 시작된다.",
-  "author": "노자",
-  "authorProfile": "중국 춘추시대 사상가, 도가의 시조",
+  "date": "2026-12-10",
+  "message": "음악은 인간의 내면으로부터 나오는 폭발이다.",
+  "author": "베토벤",
+  "authorProfile": "독일 작곡가, 피아니스트",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-09T01:11:16.920Z"
+  "fetchedAt": "2026-12-10T05:30:39.380Z"
 }
