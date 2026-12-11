@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-10",
-  "message": "음악은 인간의 내면으로부터 나오는 폭발이다.",
-  "author": "베토벤",
-  "authorProfile": "독일 작곡가, 피아니스트",
+  "date": "2026-12-11",
+  "message": "우리는 아주 가까운 앞날밖에 내다볼 수 없지만, 그곳에서도 해야 할 일이 많다는 것은 알 수 있다.",
+  "author": "앨런 튜링",
+  "authorProfile": "영국 수학자, 컴퓨터 과학의 아버지",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-10T05:30:39.380Z"
+  "fetchedAt": "2026-12-11T07:28:18.313Z"
 }
