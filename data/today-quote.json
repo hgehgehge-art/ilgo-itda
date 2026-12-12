@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-11",
-  "message": "우리는 아주 가까운 앞날밖에 내다볼 수 없지만, 그곳에서도 해야 할 일이 많다는 것은 알 수 있다.",
-  "author": "앨런 튜링",
-  "authorProfile": "영국 수학자, 컴퓨터 과학의 아버지",
+  "date": "2026-12-12",
+  "message": "그 사람이 읽은 책과 사귄 친구를 보면 그 사람을 알 수 있다.",
+  "author": "미겔 데 세르반테스",
+  "authorProfile": "스페인 작가, <돈키호테>의 저자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-11T07:28:18.313Z"
+  "fetchedAt": "2026-12-12T07:24:29.820Z"
 }
