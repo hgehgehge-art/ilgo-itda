@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-12",
-  "message": "그 사람이 읽은 책과 사귄 친구를 보면 그 사람을 알 수 있다.",
-  "author": "미겔 데 세르반테스",
-  "authorProfile": "스페인 작가, <돈키호테>의 저자",
+  "date": "2026-12-13",
+  "message": "나를 죽이지 못하는 고통은 나를 더 강하게 만든다.",
+  "author": "프리드리히 니체",
+  "authorProfile": "독일 철학자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-12T07:24:29.820Z"
+  "fetchedAt": "2026-12-13T05:50:22.073Z"
 }
