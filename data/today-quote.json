@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-13",
-  "message": "나를 죽이지 못하는 고통은 나를 더 강하게 만든다.",
-  "author": "프리드리히 니체",
-  "authorProfile": "독일 철학자",
+  "date": "2026-12-14",
+  "message": "당신이 헛되이 보낸 오늘은 어제 죽은 이가 그토록 갈망하던 내일이다.",
+  "author": "소포클레스",
+  "authorProfile": "고대 그리스 극작가",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-13T05:50:22.073Z"
+  "fetchedAt": "2026-12-14T05:26:54.994Z"
 }
