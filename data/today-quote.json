@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-14",
-  "message": "당신이 헛되이 보낸 오늘은 어제 죽은 이가 그토록 갈망하던 내일이다.",
-  "author": "소포클레스",
-  "authorProfile": "고대 그리스 극작가",
+  "date": "2026-12-15",
+  "message": "내가 더 멀리 보았다면, 그것은 거인들의 어깨 위에 서 있었기 때문이다.",
+  "author": "아이작 뉴턴",
+  "authorProfile": "영국 물리학자, 수학자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-14T05:26:54.994Z"
+  "fetchedAt": "2026-12-15T11:52:16.674Z"
 }
