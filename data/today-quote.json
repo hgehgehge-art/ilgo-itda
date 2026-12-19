@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-19",
-  "message": "세상이 널 버렸다고 생각하지마라. 세상은 널 가진 적이 없다.",
-  "author": "에르빈 롬멜",
-  "authorProfile": "독일 군인, '사막의 여우'",
+  "date": "2026-12-20",
+  "message": "어린이를 내려다보지 마시고 쳐다보아 주십시오.",
+  "author": "방정환",
+  "authorProfile": "한국 아동문학가, 어린이날 창시자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-18T19:31:06.183Z"
+  "fetchedAt": "2026-12-19T19:00:06.452Z"
 }
