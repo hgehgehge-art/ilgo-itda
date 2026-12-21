@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-21",
-  "message": "사랑이 머리에서 가슴으로 내려오는 데 70년이 걸렸다.",
-  "author": "김수환",
-  "authorProfile": "한국 가톨릭 추기경",
+  "date": "2026-12-22",
+  "message": "끝날 때까지 끝난 게 아니다.",
+  "author": "요기 베라",
+  "authorProfile": "미국 야구 선수, 감독",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-20T19:05:23.987Z"
+  "fetchedAt": "2026-12-21T22:24:01.020Z"
 }
