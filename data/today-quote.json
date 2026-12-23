@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-23",
-  "message": "우리는 변화를 믿어야 한다.",
-  "author": "버락 오바마",
-  "authorProfile": "미국 제44대 대통령",
+  "date": "2026-12-24",
+  "message": "가장 어두운 순간이 지나야 새벽이 온다.",
+  "author": "찰스 디킨스",
+  "authorProfile": "영국 소설가",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-22T20:42:04.588Z"
+  "fetchedAt": "2026-12-23T20:27:42.029Z"
 }
