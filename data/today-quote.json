@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-24",
-  "message": "가장 어두운 순간이 지나야 새벽이 온다.",
-  "author": "찰스 디킨스",
-  "authorProfile": "영국 소설가",
+  "date": "2026-12-25",
+  "message": "세상은 고통으로 가득하지만, 그것을 극복하는 사람들로도 가득하다.",
+  "author": "헬렌 켈러",
+  "authorProfile": "미국 작가, 사회운동가",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-23T20:27:42.029Z"
+  "fetchedAt": "2026-12-24T20:28:35.930Z"
 }
