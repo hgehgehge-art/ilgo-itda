@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-26",
-  "message": "눈을 뜨고도 어둠 속에 사는 것은 참을 수 없다.",
-  "author": "헬렌 켈러",
-  "authorProfile": "미국 작가, 사회운동가",
+  "date": "2026-12-27",
+  "message": "허락을 구하는 것보다 용서를 구하는 것이 더 쉽다.",
+  "author": "그레이스 호퍼",
+  "authorProfile": "미국 컴퓨터 과학자, 해군 제독",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-25T20:25:20.179Z"
+  "fetchedAt": "2026-12-26T19:17:30.609Z"
 }
