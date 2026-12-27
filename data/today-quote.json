@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-27",
-  "message": "허락을 구하는 것보다 용서를 구하는 것이 더 쉽다.",
-  "author": "그레이스 호퍼",
-  "authorProfile": "미국 컴퓨터 과학자, 해군 제독",
+  "date": "2026-12-28",
+  "message": "인생에서 가장 중요한 일은 자기를 발견하는 것이다.",
+  "author": "프리드쇼프 난센",
+  "authorProfile": "노르웨이 탐험가, 노벨 평화상 수상자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-26T19:17:30.609Z"
+  "fetchedAt": "2026-12-27T19:27:19.803Z"
 }
