@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-28",
-  "message": "인생에서 가장 중요한 일은 자기를 발견하는 것이다.",
-  "author": "프리드쇼프 난센",
-  "authorProfile": "노르웨이 탐험가, 노벨 평화상 수상자",
+  "date": "2026-12-29",
+  "message": "일이 어렵기 때문에 감히 하지 못하는 것이 아니다. 감히 하지 않기 때문에 일이 어려운 것이다.",
+  "author": "세네카",
+  "authorProfile": "로마 철학자, 정치가",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-27T19:27:19.803Z"
+  "fetchedAt": "2026-12-29T00:04:57.003Z"
 }
