@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-30",
-  "message": "나는 밥을 먹어도 대한의 독립을 위해, 잠을 자도 대한의 독립을 위해 해왔다.",
-  "author": "안창호",
-  "authorProfile": "한국 독립운동가, 교육자",
+  "date": "2026-12-31",
+  "message": "우리의 삶은 우리의 생각이 만들어 가는 것이다.",
+  "author": "마르쿠스 아우렐리우스",
+  "authorProfile": "로마 황제, 스토아 철학자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-29T21:44:43.907Z"
+  "fetchedAt": "2026-12-30T23:48:32.367Z"
 }
