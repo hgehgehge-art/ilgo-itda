@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-31",
-  "message": "우리의 삶은 우리의 생각이 만들어 가는 것이다.",
-  "author": "마르쿠스 아우렐리우스",
-  "authorProfile": "로마 황제, 스토아 철학자",
+  "date": "2027-01-01",
+  "message": "반드시 이겨야 하는 건 아니지만 진실할 필요는 있다. 반드시 성공해야 하는 건 아니지만, 소신을 가지고 살아야 할 필요는 있다.",
+  "author": "에이브러햄 링컨",
+  "authorProfile": "미국 제16대 대통령",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-30T23:48:32.367Z"
+  "fetchedAt": "2026-12-31T21:13:14.317Z"
 }
