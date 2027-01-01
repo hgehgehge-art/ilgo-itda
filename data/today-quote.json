@@ -1,11 +1,11 @@
 {
-  "date": "2027-01-01",
-  "message": "반드시 이겨야 하는 건 아니지만 진실할 필요는 있다. 반드시 성공해야 하는 건 아니지만, 소신을 가지고 살아야 할 필요는 있다.",
-  "author": "에이브러햄 링컨",
-  "authorProfile": "미국 제16대 대통령",
+  "date": "2027-01-02",
+  "message": "어떤 진리라도 그것을 밝히는 자는 항상 외로움을 견뎌야 한다.",
+  "author": "갈릴레오 갈릴레이",
+  "authorProfile": "이탈리아 천문학자, 물리학자",
   "source": {
     "name": "한국어 명언 API",
     "url": "https://github.com/gwongibeom/korean-advice-open-api"
   },
-  "fetchedAt": "2026-12-31T21:13:14.317Z"
+  "fetchedAt": "2027-01-01T21:35:55.835Z"
 }
